@@ -3,7 +3,7 @@ Before add workflow yaml, set `OPENAI_API_KEY` secret in your repository.
 workflow example:
 
 ```yaml
-name: Auto Review by AICA
+name: Auto Review by aica
 
 on:
   pull_request:
@@ -22,9 +22,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: AI Code Analyzer
-        uses: dotneet/aica@v0.0.2
+      - name: Run aica
+        uses: dotneet/aica@main
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          AICA_LANGUAGE: English
 ```
